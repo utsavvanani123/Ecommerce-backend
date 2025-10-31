@@ -17,13 +17,9 @@ const PORT = process.env.PORT || 8001;
 app.use(cors()); // Allow cross-origin requests
 app.use(express.json()); // Parse incoming JSON requests
 DBconn();
-// Test route
-app.get("/", (req, res) => {
-  res.send("Server is running successfully 🚀");
-});
 
 app.use("/api/auth", authroutes);
-// Start server
+
 app.listen(PORT, () => {
   console.log(`✅ Server is running on port ${PORT}`);
 });
